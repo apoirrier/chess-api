@@ -80,7 +80,7 @@ def browse_pgn(
     node: chess.pgn.GameNode, board: chess.Board, player: str, new_variation=False
 ):
     before = epd_from_fen(board.fen())
-    new_board = chess.Board(before)
+    new_board = board.copy()
 
     if node.move is not None:
         new_board.push(node.move)
