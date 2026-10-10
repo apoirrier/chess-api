@@ -10,7 +10,7 @@ from app.services.chess import epd_from_fen
 
 
 def _today_plus_n(n: int):
-    return datetime.date.today() + datetime.timedelta(days=n)  # noqa: DTZ011
+    return datetime.date.today() + datetime.timedelta(days=n)
 
 
 def _next_bucket(bucket: int):
