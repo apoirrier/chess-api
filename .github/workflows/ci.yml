@@ -84,7 +84,9 @@ jobs:
       - name: pip-audit
         run: pip-audit --local
 
-      - uses: aquasecurity/setup-trivy@v0.2.3
+      - uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
+        with:
+          version: v0.68.2
       - name: Check dependency lock
         run: uv lock --check
       - name: Trivy - dependencies and secrets
@@ -98,7 +100,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - uses: aquasecurity/setup-trivy@v0.2.3
+      - uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
+        with:
+          version: v0.68.2
       - name: Trivy - Docker configuration
         run: >-
           trivy config --severity HIGH,CRITICAL

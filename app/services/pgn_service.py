@@ -15,24 +15,24 @@ from app.services.repetition_service import backpropagate
 
 def add_computer_move(before: str, move: str, comment: str) -> bool:
     with SessionLocal() as session:
-        stmt = (
+        position_stmt = (
             insert(Position)
             .values(epd=before)
             .on_conflict_do_nothing(index_elements=["epd"])
         )
-        session.execute(stmt)
+        session.execute(position_stmt)
 
         position = session.scalar(select(Position).where(Position.epd == before))
         if position is None:
             raise ValueError("Une erreur de base de données est survenue.")
 
-        stmt = (
+        move_stmt = (
             insert(ComputerMove)
             .values(move=move, message=comment, position_id=position.id)
             .on_conflict_do_nothing(constraint="uq_position_move")
             .returning(ComputerMove.id)
         )
-        inserted_id = session.execute(stmt).scalar_one_or_none()
+        inserted_id = session.execute(move_stmt).scalar_one_or_none()
         session.commit()
         return inserted_id is not None
 
