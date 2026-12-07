@@ -1,9 +1,12 @@
 FROM python:alpine
 
+# hadolint ignore=DL3018
 RUN apk add --no-cache libstdc++
 
-RUN pip install --upgrade pip
+# hadolint ignore=DL3013,DL3059
+RUN pip install --no-cache-dir --upgrade pip
 
+# hadolint ignore=DL3059
 RUN adduser -D -u 1010 worker
 USER worker
 WORKDIR /home/worker
@@ -12,7 +15,7 @@ COPY --chown=worker:worker run.py .
 COPY --chown=worker:worker pyproject.toml .
 COPY --chown=worker:worker ./app app
 
-RUN pip install --user "."
+RUN pip install --no-cache-dir --user "."
 ENV PATH="/home/worker/.local/bin:${PATH}"
 
 CMD ["python", "run.py"]

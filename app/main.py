@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-import app.db.models
+import app.db.models as db_models  # noqa: F401
 from app.api.computer import router as computer_router
 from app.api.feedback import router as feedback_router
 from app.api.opening_name import router as opening_name_router
