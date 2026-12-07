@@ -45,4 +45,4 @@ services:
 
 secrets:
   database_password:
-    file: ./database_password
+    file: ./secrets/database_password

@@ -3,6 +3,6 @@
 .vscode
 *.egg-info/
 __pycache__/
-database_password
+secrets
 db-data
 opening_names/all.tsv
