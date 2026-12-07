@@ -23,7 +23,9 @@ def evaluate_player_move(
 
         if feedback.type == FeedbackType.ERROR:
             solution = session.scalar(
-                select(FeedbackDB.move).where(FeedbackDB.epd == epd, FeedbackDB.type == FeedbackType.SUCCESS)
+                select(FeedbackDB.move).where(
+                    FeedbackDB.epd == epd, FeedbackDB.type == FeedbackType.SUCCESS
+                )
             )
             if solution:
                 feedback.solution = uci_from_san(solution, epd)

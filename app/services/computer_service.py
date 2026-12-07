@@ -22,7 +22,7 @@ def get_player_color() -> PlayerColor:
         return PlayerColor.WHITE
     elif oldest_date_black < oldest_date_white:
         return PlayerColor.BLACK
-    return random.choice([PlayerColor.WHITE, PlayerColor.BLACK]) # nosec B311
+    return random.choice([PlayerColor.WHITE, PlayerColor.BLACK])  # nosec B311
 
 
 def play_computer_move(fen: str) -> tuple[str, str, str | None]:
@@ -40,14 +40,16 @@ def play_computer_move(fen: str) -> tuple[str, str, str | None]:
                     ComputerMove.next_repetition == oldest_date,
                 )
             ).all()
-            random_move = random.choice(moves) # nosec B311
+            random_move = random.choice(moves)  # nosec B311
             move = random_move.move
             message = random_move.message
             date = str(random_move.next_repetition)
     return move, message, date
 
 
-def end_variation(pgn: str, error_made: bool, player_color: PlayerColor) -> tuple[Status, str]:
+def end_variation(
+    pgn: str, error_made: bool, player_color: PlayerColor
+) -> tuple[Status, str]:
     game = chess.pgn.read_game(io.StringIO(pgn))
 
     if game is None:
