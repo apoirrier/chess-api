@@ -21,3 +21,5 @@ RUN ruff format .
 RUN pyright
 
 CMD ["python", "run.py"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["python", "-c", "import urllib.request,sys; sys.exit(0) ifurllib.request.urlopen('http://localhost:8000/health', timeout=2).status == 200 else sys.exit(1)"]
