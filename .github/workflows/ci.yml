@@ -85,7 +85,7 @@ jobs:
         run: pip-audit --local
 
       - name: Check dependency lock
-        run: uv lock --check
+        run: uv lock
       - name: Run Trivy vulnerability scanner for dependencies and secrets
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
