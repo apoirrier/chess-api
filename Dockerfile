@@ -17,4 +17,4 @@ ENV PATH="/home/worker/.local/bin:${PATH}"
 
 CMD ["python", "run.py"]
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD ["python", "-c", "import urllib.request,sys; sys.exit(0) ifurllib.request.urlopen('http://localhost:8000/health', timeout=2).status == 200 else sys.exit(1)"]
+    CMD ["python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://localhost:8000/health', timeout=2).status == 200 else sys.exit(1)"]
