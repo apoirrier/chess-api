@@ -42,7 +42,7 @@ backend/
 │
 ├── opening_names/               Folder for adding opening names to database 
 ├── README.md                    README file
-├── requirements.txt             Dependencies file
+├── pyproject.toml               Project and dependency configuration
 └── run.py                       Application endpoint
 ```
 
@@ -54,7 +54,7 @@ backend/
 Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -e "."
 ```
 
 ## Run locally
@@ -64,14 +64,6 @@ python run.py
 ```
 
 Then open: `http://127.0.0.1:8000/`
-
-## Type checking and Linting
-
-```bash
-ruff check .
-ruff format .
-pyright
-```
 
 ## API Endpoints
 

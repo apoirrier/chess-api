@@ -1,7 +1,7 @@
 .env
 .venv
 .vscode
-.ruff_cache
+*.egg-info/
 __pycache__/
 database_password
 db-data

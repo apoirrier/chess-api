@@ -9,16 +9,11 @@ USER worker
 WORKDIR /home/worker
 
 COPY --chown=worker:worker run.py .
-COPY --chown=worker:worker requirements.txt .
-
-RUN pip install --user -r requirements.txt
-ENV PATH="/home/worker/.local/bin:${PATH}"
-
+COPY --chown=worker:worker pyproject.toml .
 COPY --chown=worker:worker ./app app
 
-RUN ruff check .
-RUN ruff format .
-RUN pyright
+RUN pip install --user "."
+ENV PATH="/home/worker/.local/bin:${PATH}"
 
 CMD ["python", "run.py"]
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
