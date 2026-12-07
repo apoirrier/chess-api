@@ -12,11 +12,6 @@ services:
           cpus: '0.25'
           memory: 50M
     restart: unless-stopped
-    environment:
-      - DATABASE_PORT=5432
-      - DATABASE_HOST=db
-      - DATABASE_USER=chessuser
-      - DATABASE_DB=chess
     env_file: .env
     secrets:
       - database_password

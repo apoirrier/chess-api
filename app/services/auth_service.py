@@ -1,9 +1,9 @@
-import os
-
 import jwt
 
-OIDC_ISSUER = os.environ.get("OIDC_ISSUER", "")
-OIDC_AUDIENCE = os.environ.get("OIDC_AUDIENCE", "")
+from app.config import settings
+
+OIDC_ISSUER = settings.oidc_issuer
+OIDC_AUDIENCE = settings.oidc_audience
 
 jwks_client = jwt.PyJWKClient(f"{OIDC_ISSUER}/protocol/openid-connect/certs")
 

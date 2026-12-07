@@ -1,8 +1,7 @@
-import os
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.config import settings
 import app.db.models
 from app.api.computer import router as computer_router
 from app.api.feedback import router as feedback_router
@@ -16,12 +15,9 @@ app = FastAPI(
     version="0.1.0",
 )
 
-AUTHORIZED_FRONTENDS_ENV = os.environ.get("AUTHORIZED_FRONTENDS", "http://localhost")
-AUTHORIZED_FRONTENDS = AUTHORIZED_FRONTENDS_ENV.split(",")
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=AUTHORIZED_FRONTENDS,
+    allow_origins=settings.authorized_frontends,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type", "Accept", "Authorization"],
 )

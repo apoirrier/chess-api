@@ -16,6 +16,7 @@ dependencies = [
     "python-chess",
     "pyjwt[crypto]",
     "httpx",
+    "pydantic-settings",
 ]
 
 [tool.setuptools.packages.find]

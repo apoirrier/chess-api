@@ -1,15 +1,20 @@
-import os
+from pathlib import Path
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-with open("/run/secrets/database_password", "r") as f:
-    DATABASE_PASSWORD = f.read().strip()
-DATABASE_USER = os.environ.get("DATABASE_USER", "chessuser")
-DATABASE_HOST = os.environ.get("DATABASE_HOST", "localhost")
-DATABASE_PORT = os.environ.get("DATABASE_PORT", "5432")
-DATABASE_DB = os.environ.get("DATABASE_DB", "chess")
-DATABASE_URL = f"postgresql+psycopg://{DATABASE_USER}:{DATABASE_PASSWORD}@{DATABASE_HOST}:{DATABASE_PORT}/{DATABASE_DB}"
+from app.config import settings
+
+password_file = Path(settings.database_password_file)
+if password_file.is_file():
+    database_password = password_file.read_text().strip()
+else:
+    database_password = settings.database_password
+
+DATABASE_URL = (
+    f"postgresql+psycopg://{settings.database_user}:{database_password}"
+    f"@{settings.database_host}:{settings.database_port}/{settings.database_db}"
+)
 
 engine = create_engine(DATABASE_URL)
 
