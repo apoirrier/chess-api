@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+.vscode
+.ruff_cache
+.mypy_cache
+.pytest_cache
+**/__pycache__
+*.py[cod]
+*.egg-info
+.env
+.env.*
+database_password
+secrets/
+db-data/
+opening_names
